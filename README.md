@@ -105,4 +105,4 @@ docker run -p 3000:3000 pixelpit
 
 ---
 
-by **Gabo & Claude** · MIT
+by **[gpsn0w](https://github.com/gpsn0w)** · MIT

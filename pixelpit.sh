@@ -70,7 +70,7 @@ choose_lang() {
     echo "   ${B}${G}╔══════════════════════════════════════════════╗${R}"
     echo "   ${B}${G}║${R}               ${B}${CY}P I X E L P I T${R}                ${B}${G}║${R}"
     echo "   ${B}${G}╚══════════════════════════════════════════════╝${R}"
-    echo "                   ${GY}by  Gabo  &  Claude${R}"
+    echo "                   ${GY}by  gpsn0w${R}"
     echo
     echo "     ${B}${CY}Избери език  /  Choose language${R}"
     echo
@@ -93,7 +93,7 @@ menu() {
   echo "   ${B}${G}╔══════════════════════════════════════════════╗${R}"
   echo "   ${B}${G}║${R}               ${B}${CY}P I X E L P I T${R}                ${B}${G}║${R}"
   echo "   ${B}${G}╚══════════════════════════════════════════════╝${R}"
-  echo "                   ${GY}by  Gabo  &  Claude${R}"
+  echo "                   ${GY}by  gpsn0w${R}"
   echo
   local i=1 label
   for i in "${!PATHS[@]}"; do
