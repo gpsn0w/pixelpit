@@ -14,6 +14,16 @@ curl pixelpit.example.com/fire     # Doom огън
 
 ---
 
+## Цялото PIXELPIT с една команда 🚀
+
+Менюто с **всички** toys (вкл. Pac-Man), без нищо да клонираш — работи направо от GitHub:
+
+```bash
+curl -sL https://raw.githubusercontent.com/gpsn0w/pixelpit/main/install.sh | bash
+```
+
+Сваля repo-то в `~/.pixelpit` и отваря менюто. Трябват `bash`, `curl`, `tar` и `python3`.
+
 ## Менюто (локално)
 
 ```bash
