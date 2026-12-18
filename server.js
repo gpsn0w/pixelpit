@@ -13,10 +13,18 @@
 
 const http = require("http");
 const { spawn } = require("child_process");
+const fs = require("fs");
 const path = require("path");
 
 const ROOT = __dirname;
 const PORT = parseInt(process.env.PORT || "3000", 10);
+
+// bootstrap-скриптът за "цялото PIXELPIT с една команда" (curl .../menu | bash)
+const INSTALL_SH = (() => {
+  try { return fs.readFileSync(path.join(ROOT, "install.sh"), "utf8"); }
+  catch { return "#!/usr/bin/env bash\necho 'install.sh липсва' >&2\nexit 1\n"; }
+})();
+const INSTALL_ROUTES = new Set(["install", "menu", "all", "pixelpit", "sh"]);
 
 // маршрут -> как се пуска toy-а (път спрямо repo-то)
 const TOYS = {
@@ -54,11 +62,13 @@ function helpPage(host) {
     .join("\n");
   return `PIXELPIT — ASCII играчки за терминала 🎆
 
-Пусни която и да е в терминала си:
+ЦЯЛОТО меню с всички toys (вкл. Pac-Man) с една команда:
+
+  curl -sL ${host}/menu | bash
+
+Или стриймни конкретна анимация:
 
   ${base}
-
-Или избери конкретна:
 
 ${rows}
 
@@ -82,6 +92,16 @@ const server = http.createServer((req, res) => {
 
   if (urlPath === "favicon.ico" || urlPath === "robots.txt") {
     res.writeHead(404).end();
+    return;
+  }
+
+  // цялото PIXELPIT с една команда:  curl -sL <host>/menu | bash
+  if (INSTALL_ROUTES.has(urlPath)) {
+    res.writeHead(200, {
+      "Content-Type": "text/plain; charset=utf-8",
+      "Cache-Control": "no-cache",
+    });
+    res.end(INSTALL_SH);
     return;
   }
 
