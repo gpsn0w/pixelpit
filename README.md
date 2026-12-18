@@ -106,5 +106,3 @@ docker run -p 3000:3000 pixelpit
 ---
 
 by **[gpsn0w](https://github.com/gpsn0w)** · MIT
-
-Направено с помощта на [Claude Code](https://claude.com/claude-code). 🤖
