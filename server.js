@@ -20,11 +20,11 @@ const ROOT = __dirname;
 const PORT = parseInt(process.env.PORT || "3000", 10);
 
 // bootstrap-скриптът за "цялото PIXELPIT с една команда" (curl .../menu | bash)
-const INSTALL_SH = (() => {
-  try { return fs.readFileSync(path.join(ROOT, "install.sh"), "utf8"); }
-  catch { return "#!/usr/bin/env bash\necho 'install.sh липсва' >&2\nexit 1\n"; }
+const PLAY_SH = (() => {
+  try { return fs.readFileSync(path.join(ROOT, "play.sh"), "utf8"); }
+  catch { return "#!/usr/bin/env bash\necho 'play.sh липсва' >&2\nexit 1\n"; }
 })();
-const INSTALL_ROUTES = new Set(["install", "menu", "all", "pixelpit", "sh"]);
+const PLAY_ROUTES = new Set(["play", "menu", "all", "pixelpit", "sh", "run"]);
 
 // маршрут -> как се пуска toy-а (път спрямо repo-то)
 const TOYS = {
@@ -96,12 +96,12 @@ const server = http.createServer((req, res) => {
   }
 
   // цялото PIXELPIT с една команда:  curl -sL <host>/menu | bash
-  if (INSTALL_ROUTES.has(urlPath)) {
+  if (PLAY_ROUTES.has(urlPath)) {
     res.writeHead(200, {
       "Content-Type": "text/plain; charset=utf-8",
       "Cache-Control": "no-cache",
     });
-    res.end(INSTALL_SH);
+    res.end(PLAY_SH);
     return;
   }
 
